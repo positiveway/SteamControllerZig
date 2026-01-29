@@ -1,0 +1,109 @@
+# Steam Controller Mapper Configuration
+# =====================================
+
+# Mode Settings
+gaming_mode: true  # true: left trackpad = WASD, false: left trackpad = scroll
+
+# Mouse Sensitivity Settings
+mouse:
+  sensitivity: 1.0           # Overall mouse sensitivity multiplier
+  acceleration: 0.0          # Mouse acceleration (0 = disabled)
+  smoothing_samples: 4       # Number of samples for movement smoothing
+  polling_rate_hz: 1000      # Target polling rate for smooth movement
+  interpolation_enabled: true # Enable movement interpolation between events
+
+# Right Trackpad (Mouse Movement) Settings  
+right_trackpad:
+  sensitivity: 1.2           # Sensitivity multiplier for right trackpad
+  dead_zone_radius: 50       # Dead zone radius (0-32767 range, center-based)
+  edge_spin_enabled: true    # Enable edge spinning for continuous rotation
+  edge_spin_threshold: 30000 # Distance from center to trigger edge spin
+  edge_spin_speed: 2.0       # Edge spin speed multiplier
+
+# Left Trackpad Settings
+left_trackpad:
+  # Gaming mode: WASD sector mapping
+  gaming:
+    dead_zone_radius: 4000   # Dead zone radius for WASD activation
+    shift_activation_threshold: 20000  # Distance to activate shift (run)
+    diagonal_threshold: 0.7  # Threshold for diagonal detection (0-1)
+    
+  # Non-gaming mode: Scroll
+  scroll:
+    sensitivity: 1.5         # Scroll sensitivity
+    dead_zone_radius: 1000   # Dead zone for scroll activation
+    invert: false            # Invert scroll direction
+
+# Left Stick (Joystick) Settings - 4-way sector mapping
+left_stick:
+  dead_zone_radius: 8000     # Dead zone radius (0-32767 range)
+  diagonal_enabled: false    # Enable diagonal combinations (Up+Left, etc.)
+  
+  # Key mappings for stick directions
+  up_key: "Up"
+  down_key: "Down"
+  left_key: "Left"
+  right_key: "Right"
+
+# Trigger Settings
+triggers:
+  left:
+    activation_threshold: 30   # Threshold to register press (0-255)
+    full_pull_threshold: 200   # Threshold for full pull (ignored)
+    action: "left_mouse"       # Action: left_mouse, right_mouse, or key name
+    
+  right:
+    activation_threshold: 30   # Threshold to register press (0-255)
+    full_pull_threshold: 200   # Threshold for full pull (ignored)
+    action: "right_mouse"      # Action: left_mouse, right_mouse, or key name
+
+# Button Mappings
+# Format: controller_button: keyboard_key or mouse_button
+buttons:
+  # Face buttons
+  a: "Space"           # A button -> Space
+  b: "E"               # B button -> E
+  x: "R"               # X button -> R
+  y: "Q"               # Y button -> Q
+  
+  # Shoulder buttons
+  left_shoulder: "G"   # Left bumper -> G
+  right_shoulder: "F"  # Right bumper -> F
+  
+  # Grip buttons (back paddles)
+  left_grip: "Tab"     # Left grip -> Tab
+  right_grip: "C"      # Right grip -> C (crouch)
+  
+  # Menu buttons
+  start: "Escape"      # Start button -> Escape
+  select: "M"          # Select button -> M (map)
+  steam: ""            # Steam button -> disabled (let Steam handle it)
+  
+  # Trackpad clicks
+  left_trackpad_click: "LeftShift"   # Left trackpad click -> Shift
+  right_trackpad_click: "left_mouse" # Right trackpad click -> Left click
+
+# WASD Key Mappings (for gaming mode left trackpad)
+wasd_keys:
+  up: "W"
+  down: "S"
+  left: "A"
+  right: "D"
+  shift: "LeftShift"   # Key for running (when finger far from center)
+
+# Advanced Settings
+advanced:
+  # Device selection
+  device_path: ""       # Empty = auto-detect, or specify like "/dev/hidraw0"
+  
+  # Performance tuning
+  use_io_uring: true    # Use io_uring for async I/O (Linux only)
+  io_uring_queue_depth: 32  # io_uring submission queue depth
+  
+  # Input handling
+  exclusive_grab: true  # Grab device exclusively (block other apps)
+  disable_lizard_mode: true  # Disable Steam Controller's built-in mouse/kb
+  
+  # Debug
+  debug_logging: true   # Enable verbose debug logging
+  log_events: true      # Log all input events (very verbose)
